@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f4e79">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<title>Marks Entry - Phone</title>
+<style>
+:root{--bg:#f3f6fa;--card:#fff;--ink:#1b2733;--mute:#66758a;--line:#d5dde8;--brand:#1f4e79;--brand2:#2b6aa3;--bad:#c62828;--ok:#2e7d32;--warn:#fff4c2}
+@media (prefers-color-scheme:dark){:root{--bg:#10171f;--card:#19232e;--ink:#e8eef5;--mute:#93a3b6;--line:#2c3b4c;--brand:#4d8fc9;--brand2:#6aa6dc;--bad:#ef6b6b;--ok:#6bcf74;--warn:#3d3a1e}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:84px}
+header{background:#1f4e79;color:#fff;padding:12px 16px;position:sticky;top:0;z-index:5}
+header b{display:block;font-size:15px;letter-spacing:.2px}
+header small{color:#cfe0f0;font-size:12px}
+main{max-width:640px;margin:0 auto;padding:12px 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
+h2{font-size:16px;margin:0 0 8px}
+p{margin:6px 0;color:var(--mute);font-size:14px}
+label{display:block;font-size:12px;color:var(--mute);margin:8px 0 3px}
+select,input{width:100%;font:inherit;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.row{display:flex;gap:10px}.row>*{flex:1}
+button{font:inherit;border:0;border-radius:10px;padding:12px 16px;background:var(--brand);color:#fff;font-weight:600;cursor:pointer}
+button.alt{background:transparent;color:var(--brand);border:1px solid var(--brand)}
+button.link{background:none;color:var(--mute);padding:6px;font-weight:400;text-decoration:underline}
+button:disabled{opacity:.5}
+.stu{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--line)}
+.stu:last-child{border:0}
+.roll{width:32px;text-align:center;color:var(--mute);font-variant-numeric:tabular-nums}
+.nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stu input{width:92px;text-align:center;font-size:18px;padding:9px 6px}
+.stu input.bad{border-color:var(--bad);color:var(--bad);background:rgba(198,40,40,.08)}
+.stu input.done{border-color:var(--ok)}
+.maxbox{background:var(--warn)}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:flex;gap:10px;align-items:center;z-index:5}
+.bar .st{flex:1;font-size:13px;color:var(--mute)}
+.msg{padding:10px 12px;border-radius:8px;font-size:14px;margin-top:8px}
+.msg.err{background:rgba(198,40,40,.12);color:var(--bad)}.msg.ok{background:rgba(46,125,50,.12);color:var(--ok)}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<header><b id="school">Marks Entry</b><small id="who">Phone page - works without internet</small></header>
+<main>
+  <div id="welcome" class="card">
+    <h2>First time: load the setup file</h2>
+    <p>Ask the school for the <b>setup file</b> (phone_setup_....json) and choose it below. It has your classes, subjects and students.</p>
+    <input type="file" id="setupFile" accept=".json,application/json">
+    <div id="setupMsg"></div>
+  </div>
+
+  <div id="work" class="hidden">
+    <div class="card">
+      <div class="row">
+        <div><label for="selClass">Class</label><select id="selClass"></select></div>
+        <div><label for="selExam">Exam</label><select id="selExam"></select></div>
+      </div>
+      <label for="selSub">Subject</label><select id="selSub"></select>
+      <label for="maxIn">Maximum marks (change if this paper is out of something else)</label>
+      <input id="maxIn" class="maxbox" inputmode="decimal" autocomplete="off">
+    </div>
+    <div class="card" id="list"></div>
+    <div id="notice"></div>
+    <div class="card">
+      <h2>Settings</h2>
+      <p>Load a new setup file (marks you typed stay on this phone until you reset).</p>
+      <input type="file" id="setupFile2" accept=".json,application/json">
+      <button class="link" id="resetBtn">Erase everything on this phone</button>
+    </div>
+  </div>
+</main>
+<div class="bar hidden" id="bar">
+  <div class="st" id="status"></div>
+  <button class="alt" id="shareBtn">Share</button>
+  <button id="exportBtn">Export file</button>
+</div>
+
+<script>
+"use strict";
+// ---------- storage (falls back to memory if the browser blocks it) ----------
+const mem = {};
+const store = {
+  get(k){ try{ const v = localStorage.getItem(k); return v==null?null:JSON.parse(v);}catch(e){ return k in mem?mem[k]:null; } },
+  set(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){ mem[k]=v; } },
+  del(k){ try{ localStorage.removeItem(k); }catch(e){} delete mem[k]; }
+};
+let setup = store.get("setup");            // from the school
+let work  = store.get("work") || {};       // key "cls|exam|sub" -> {max, marks:{roll:text}}
+const $ = id => document.getElementById(id);
+const key = () => [$("selClass").value,$("selExam").value,$("selSub").value].join("|");
+
+// ---------- marks rules (same as the school program) ----------
+function check(text, max){                  // returns {ok, norm}
+  const t = String(text).trim().toUpperCase();
+  if (t === "") return {ok:true, norm:""};
+  if (t === "AB" || t === "A") return {ok:true, norm:"AB"};
+  if (!/^\d+(\.\d+)?$/.test(t)) return {ok:false};
+  const v = parseFloat(t);
+  if (!(v >= 0 && v <= max)) return {ok:false};
+  return {ok:true, norm:t};
+}
+function maxValue(){ const v = parseFloat($("maxIn").value); return (v>0 && v<=1000) ? v : NaN; }
+
+// ---------- loading the setup file ----------
+function loadSetupFile(file, msgEl){
+  const r = new FileReader();
+  r.onload = () => {
+    try{
+      const d = JSON.parse(r.result);
+      if (d.type !== "marks_setup" || !d.classes) throw new Error();
+      setup = d; store.set("setup", d);
+      start(); msgEl.innerHTML = "";
+    }catch(e){ msgEl.innerHTML = '<div class="msg err">This is not a setup file from the school program.</div>'; }
+  };
+  r.readAsText(file);
+}
+$("setupFile").onchange = e => e.target.files[0] && loadSetupFile(e.target.files[0], $("setupMsg"));
+$("setupFile2").onchange = e => e.target.files[0] && loadSetupFile(e.target.files[0], $("notice"));
+
+function opts(sel, arr, keep){
+  sel.innerHTML = arr.map(x=>`<option>${esc(x)}</option>`).join("");
+  if (keep && arr.includes(keep)) sel.value = keep;
+}
+function esc(s){ return String(s).replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+
+function start(){
+  if (!setup) return;
+  $("school").textContent = setup.school;
+  $("who").textContent = "Teacher: " + setup.teacher + "  -  file made " + setup.created;
+  $("welcome").classList.add("hidden");
+  $("work").classList.remove("hidden");
+  $("bar").classList.remove("hidden");
+  opts($("selClass"), Object.keys(setup.classes), store.get("last_class"));
+  opts($("selExam"), setup.exams, store.get("last_exam"));
+  onClass();
+}
+function onClass(){
+  const c = setup.classes[$("selClass").value];
+  opts($("selSub"), c.subjects, store.get("last_sub"));
+  render();
+}
+
+// ---------- the marks grid ----------
+function block(create){
+  const k = key();
+  if (!work[k] && create){
+    work[k] = {cls:$("selClass").value, exam:$("selExam").value, sub:$("selSub").value, max:null, marks:{}, touched:false};
+  }
+  return work[k];
+}
+function baseMax(){
+  const c=$("selClass").value, e=$("selExam").value, s=$("selSub").value;
+  return ((setup.max[c]||{})[e]||{})[s] ?? 100;
+}
+function baseMarks(){
+  const c=$("selClass").value, e=$("selExam").value, s=$("selSub").value;
+  return (((setup.marks[c]||{})[e]||{})[s]) || {};
+}
+function render(){
+  const c=$("selClass").value, e=$("selExam").value, s=$("selSub").value;
+  store.set("last_class",c); store.set("last_exam",e); store.set("last_sub",s);
+  const b = work[key()];
+  $("maxIn").value = String(b && b.max!=null ? b.max : baseMax());
+  const mine = b ? b.marks : {};
+  const base = baseMarks();
+  const studs = setup.classes[c].students;
+  $("list").innerHTML = studs.length ? studs.map(st => {
+    const v = (st.roll in mine) ? mine[st.roll] : (base[st.roll] ?? "");
+    return `<div class="stu"><span class="roll">${st.roll}</span><span class="nm">${esc(st.name)}</span>
+      <input data-roll="${st.roll}" value="${esc(v)}" inputmode="decimal" enterkeyhint="next" autocomplete="off"></div>`;
+  }).join("") : "<p>No students in this class yet.</p>";
+  document.querySelectorAll("#list input").forEach(inp => {
+    inp.oninput = () => { cellChanged(inp); };
+    inp.onkeydown = ev => { if (ev.key==="Enter"){ ev.preventDefault(); const n=inp.closest(".stu").nextElementSibling; if(n) n.querySelector("input").focus(); else inp.blur(); } };
+    inp.onfocus = () => inp.select();
+    paint(inp);
+  });
+  updateStatus();
+}
+function paint(inp){
+  const r = check(inp.value, maxValue());
+  inp.classList.toggle("bad", !r.ok);
+  inp.classList.toggle("done", r.ok && inp.value.trim()!=="");
+}
+function cellChanged(inp){
+  const b = block(true);
+  b.max = isNaN(maxValue()) ? b.max : maxValue();
+  b.marks[inp.dataset.roll] = inp.value.trim();
+  b.touched = true;
+  store.set("work", work);
+  paint(inp); updateStatus();
+}
+$("maxIn").oninput = () => {
+  const b = block(true); if (!isNaN(maxValue())) b.max = maxValue(); b.touched = true;
+  // also keep the shown marks as typed so changing max does not lose them
+  document.querySelectorAll("#list input").forEach(i => { if (i.value.trim()!=="") b.marks[i.dataset.roll]=i.value.trim(); paint(i); });
+  store.set("work", work); updateStatus();
+};
+["selClass"].forEach(id => $(id).onchange = onClass);
+["selExam","selSub"].forEach(id => $(id).onchange = render);
+
+function updateStatus(){
+  const inputs=[...document.querySelectorAll("#list input")];
+  const filled=inputs.filter(i=>i.value.trim()!=="").length, bad=inputs.filter(i=>i.classList.contains("bad")).length;
+  const mx = isNaN(maxValue()) ? " - maximum marks invalid" : "";
+  $("status").innerHTML = `${filled}/${inputs.length} entered` + (bad?` - <span style="color:var(--bad)">${bad} wrong</span>`:"") + mx +
+     `<br>${Object.values(work).filter(b=>b.touched).length} paper(s) ready to export`;
+}
+
+// ---------- export ----------
+function buildExport(){
+  const entries=[]; let bad=0;
+  for (const b of Object.values(work)){
+    if (!b.touched) continue;
+    const mx = b.max!=null ? b.max : 100;
+    const marks={};
+    for (const [roll,t] of Object.entries(b.marks)){
+      const r = check(t, mx);
+      if (!r.ok){ bad++; continue; }
+      if (r.norm!=="") marks[roll]=r.norm;
+    }
+    if (Object.keys(marks).length) entries.push({class:b.cls, exam:b.exam, subject:b.sub, max:mx, marks});
+  }
+  return {entries, bad, file:{type:"marks_entry", version:1, school:setup.school, teacher:setup.teacher,
+     created:stamp(), entries}};
+}
+function stamp(){ const d=new Date(), z=n=>String(n).padStart(2,"0"); return `${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())} ${z(d.getHours())}:${z(d.getMinutes())}`; }
+function fileName(){ return `marks_${(setup.teacher||"teacher").replace(/[^A-Za-z0-9_-]+/g,"_")}_${stamp().slice(0,10)}.json`; }
+function exportNow(share){
+  if (!setup) return;
+  if (isNaN(maxValue())){ note("Maximum marks is not a valid number.", true); return; }
+  const {entries, bad, file} = buildExport();
+  if (!entries.length){ note("Nothing to export yet - enter some marks first.", true); return; }
+  const blob = new Blob([JSON.stringify(file)], {type:"application/json"});
+  const f = new File([blob], fileName(), {type:"application/json"});
+  const warn = bad ? ` ${bad} wrong cell(s) were left out - fix the red boxes and export again.` : "";
+  if (share && navigator.canShare && navigator.canShare({files:[f]})){
+    navigator.share({files:[f], title:"Marks file"}).then(()=>note("Shared."+warn, !!bad)).catch(()=>{});
+    return;
+  }
+  const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=f.name; document.body.appendChild(a); a.click();
+  setTimeout(()=>{URL.revokeObjectURL(a.href); a.remove();}, 2000);
+  note(`File saved (${entries.length} paper(s)). Send it to the school.`+warn, !!bad);
+}
+function note(t, err){ $("notice").innerHTML = `<div class="msg ${err?"err":"ok"}">${esc(t)}</div>`; }
+$("exportBtn").onclick = () => exportNow(false);
+$("shareBtn").onclick = () => exportNow(true);
+$("resetBtn").onclick = () => { if (confirm("Erase the setup and ALL marks typed on this phone? Export first if needed.")){ ["setup","work","last_class","last_exam","last_sub"].forEach(store.del); location.reload(); } };
+
+if (!(navigator.canShare)) $("shareBtn").classList.add("hidden");
+if (setup) start();
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script>
+</body>
+</html>
