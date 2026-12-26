@@ -1,0 +1,829 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f4e79">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<title>Marks Entry - Phone</title>
+<style>
+:root{--bg:#f3f6fa;--card:#fff;--ink:#1b2733;--mute:#66758a;--line:#d5dde8;--brand:#1f4e79;--bad:#c62828;--ok:#2e7d32;--warn:#fff4c2;--wa:#128c7e}
+@media (prefers-color-scheme:dark){:root{--bg:#10171f;--card:#19232e;--ink:#e8eef5;--mute:#93a3b6;--line:#2c3b4c;--brand:#4d8fc9;--bad:#ef6b6b;--ok:#6bcf74;--warn:#3d3a1e;--wa:#2fb5a4}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:92px}
+header{background:#1f4e79;color:#fff;padding:12px 16px;position:sticky;top:0;z-index:5}
+header b{display:block;font-size:15px;letter-spacing:.2px}
+header small{color:#cfe0f0;font-size:12px}
+main{max-width:640px;margin:0 auto;padding:12px 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
+h2{font-size:16px;margin:0 0 8px}
+p{margin:6px 0;color:var(--mute);font-size:14px}
+label{display:block;font-size:12px;color:var(--mute);margin:8px 0 3px}
+select,input{width:100%;font:inherit;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.row{display:flex;gap:10px}.row>*{flex:1}
+button,a.btn{font:inherit;border:0;border-radius:10px;padding:12px 16px;background:var(--brand);color:#fff;font-weight:600;cursor:pointer;text-decoration:none;display:inline-block;text-align:center}
+button.alt{background:transparent;color:var(--brand);border:1px solid var(--brand)}
+button.link{background:none;color:var(--mute);padding:6px;font-weight:400;text-decoration:underline}
+a.btn.wa{background:var(--wa)}
+.small{padding:8px 12px;font-size:14px}
+.off{opacity:.45;pointer-events:none}
+.tabs{display:flex;gap:6px;margin-bottom:12px}
+.tabs button{flex:1;background:var(--card);color:var(--ink);border:1px solid var(--line);padding:10px 6px;font-size:15px}
+.tabs button.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.stu{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--line)}
+.stu:last-child{border:0}
+.roll{width:32px;text-align:center;color:var(--mute);font-variant-numeric:tabular-nums}
+.nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stu input.mk{width:92px;text-align:center;font-size:18px;padding:9px 6px}
+.stu input.bad,.sed input.bad{border-color:var(--bad);color:var(--bad);background:rgba(198,40,40,.08)}
+.stu input.done{border-color:var(--ok)}
+.sed{padding:10px 0;border-bottom:1px solid var(--line)}
+.sed:last-child{border:0}
+.sed .top{display:flex;gap:8px;align-items:center}
+.sed .top input{flex:1}
+.sed .ph{margin-top:6px}
+.sed.chg input{border-color:var(--brand)}
+.res{padding:10px 0;border-bottom:1px solid var(--line)}
+.res:last-child{border:0}
+.res .l1{display:flex;gap:8px;align-items:baseline}
+.res .l1 b{flex:1;min-width:0}
+.res .l2{font-size:14px;color:var(--mute);margin:2px 0 8px}
+.res .acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pass{color:var(--ok);font-weight:600}.failc{color:var(--bad);font-weight:600}
+.sent{font-size:13px;color:var(--ok)}
+.maxbox{background:var(--warn)}
+textarea{width:100%;font:inherit;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);min-height:110px}
+.hrow{padding:10px 0;border-bottom:1px solid var(--line)}.hrow:last-child{border:0}
+.hrow .hd{display:flex;gap:8px;align-items:center}.hrow .hd b{flex:1;min-width:0}
+.hed{margin-top:10px;padding:12px;background:rgba(77,143,201,.08);border-radius:10px}
+.lv{display:flex;gap:6px;margin:4px 0 12px}
+.lv button{flex:1;padding:9px 2px;font-size:13px;background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.lv button.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.cnt{font-size:12px;color:var(--mute);text-align:right}
+.tabs button{padding:10px 2px;font-size:14px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:flex;gap:10px;align-items:center;z-index:5}
+.bar .st{flex:1;font-size:13px;color:var(--mute)}
+.msg{padding:10px 12px;border-radius:8px;font-size:14px;margin-top:8px}
+.msg.err{background:rgba(198,40,40,.12);color:var(--bad)}.msg.ok{background:rgba(46,125,50,.12);color:var(--ok)}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<header><b id="school">Marks Entry</b><small id="who">Phone page - works without internet</small></header>
+<main>
+  <div id="welcome" class="card">
+    <h2>First time: load the setup file</h2>
+    <p>Ask the school for the <b>setup file</b> (phone_setup_....json) and choose it below. It has your classes, subjects and students.</p>
+    <input type="file" id="setupFile">
+    <div id="setupMsg"></div>
+  </div>
+
+  <div id="work" class="hidden">
+    <div class="tabs">
+      <button id="tabMarks" class="on">Marks</button>
+      <button id="tabStu">Students</button>
+      <button id="tabRes">Results</button>
+      <button id="tabHpc">HPC</button>
+    </div>
+    <div class="card">
+      <div class="row">
+        <div><label for="selClass">Class</label><select id="selClass"></select></div>
+        <div id="examWrap"><label for="selExam">Exam</label><select id="selExam"></select></div>
+      </div>
+      <div id="subWrap">
+        <label for="selSub">Subject</label><select id="selSub"></select>
+        <label for="maxIn">Maximum marks (change if this paper is out of something else)</label>
+        <input id="maxIn" class="maxbox" inputmode="decimal" autocomplete="off">
+      </div>
+    </div>
+
+    <div id="viewMarks"><div class="card" id="list"></div></div>
+
+    <div id="viewStu" class="hidden">
+      <div class="card"><h2>Student names and parent phone numbers</h2>
+        <p>Correct a name or add the parent's mobile number (10 digits). The school gets your changes when you export the file.</p>
+        <div id="stuList"></div></div>
+      <div class="card"><h2>Add a new student</h2>
+        <label for="newName">Student name</label><input id="newName" maxlength="60" autocomplete="off">
+        <label for="newPhone">Parent mobile (optional)</label><input id="newPhone" inputmode="tel" autocomplete="off">
+        <button class="small" id="addBtn" style="margin-top:10px">Add student</button>
+        <div id="addMsg"></div></div>
+    </div>
+
+    <div id="viewRes" class="hidden">
+      <div class="card"><h2 id="resTitle">Results</h2>
+        <p id="resNote"></p>
+        <button class="alt small" id="classPdf">PDF of the whole class (to print)</button>
+        <div id="resList"></div></div>
+    </div>
+
+    <div id="viewHpc" class="hidden">
+      <div class="card"><h2>HPC - Holistic Progress Card</h2>
+        <p id="hpcNote"></p>
+        <label for="selTerm">Term</label><select id="selTerm"></select>
+        <div id="hpcList" style="margin-top:8px"></div></div>
+    </div>
+
+    <div id="notice"></div>
+    <div class="card">
+      <h2>Settings</h2>
+      <p>Load a new setup file (what you typed stays on this phone until you reset).</p>
+      <input type="file" id="setupFile2">
+      <button class="link" id="resetBtn">Erase everything on this phone</button>
+    </div>
+  </div>
+</main>
+<div class="bar hidden" id="bar">
+  <div class="st" id="status"></div>
+  <button class="alt" id="shareBtn">Share</button>
+  <button id="exportBtn">Export file</button>
+</div>
+
+<script>
+"use strict";
+// ---------- storage (falls back to memory if the browser blocks it) ----------
+const mem = {};
+const store = {
+  get(k){ try{ const v = localStorage.getItem(k); return v==null?null:JSON.parse(v);}catch(e){ return k in mem?mem[k]:null; } },
+  set(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){ mem[k]=v; } },
+  del(k){ try{ localStorage.removeItem(k); }catch(e){} delete mem[k]; }
+};
+let setup = store.get("setup");
+let work  = store.get("work") || {};       // "cls|exam|sub" -> {cls,exam,sub,max,marks:{roll:text},touched}
+let sedits = store.get("sedits") || {};    // "cls|roll" -> {name, phone}
+let sentFlags = store.get("sent") || {};
+let hedits = store.get("hedits") || {};    // "cls|term|roll" -> {field: value} (only what the teacher changed)
+let hpcOpen = null;   // "cls|exam|roll" -> true
+let tab = "marks";
+const $ = id => document.getElementById(id);
+const key = () => [$("selClass").value,$("selExam").value,$("selSub").value].join("|");
+const esc = s => String(s).replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const DEFAULT_SCALE = [[91,"A1",10],[81,"A2",9],[71,"B1",8],[61,"B2",7],[51,"C1",6],[41,"C2",5],[33,"D",4],[21,"E1",0],[0,"E2",0]];
+
+// ---------- marks rules (same as the school program) ----------
+function check(text, max){
+  const t = String(text).trim().toUpperCase();
+  if (t === "") return {ok:true, norm:""};
+  if (t === "AB" || t === "A") return {ok:true, norm:"AB"};
+  if (!/^\d+(\.\d+)?$/.test(t)) return {ok:false};
+  const v = parseFloat(t);
+  if (!(v >= 0 && v <= max)) return {ok:false};
+  return {ok:true, norm:t};
+}
+function maxValue(){ const v = parseFloat($("maxIn").value); return (v>0 && v<=1000) ? v : NaN; }
+const digits = s => String(s||"").replace(/\D/g,"");
+const phoneOk = p => { const d = digits(p); return d==="" || (d.length>=10 && d.length<=13); };
+const nameOk = n => { const t = String(n).trim(); return t.length>0 && t.length<=60; };
+
+// ---------- loading the setup file ----------
+function loadSetupFile(file, msgEl){
+  const r = new FileReader();
+  r.onload = () => {
+    try{
+      const d = JSON.parse(r.result);
+      if (d.type !== "marks_setup" || !d.classes) throw new Error();
+      keepAdded(d); setup = d; store.set("setup", d);
+      start(); msgEl.innerHTML = "";
+    }catch(e){ msgEl.innerHTML = '<div class="msg err">This is not a setup file from the school program.</div>'; }
+  };
+  r.readAsText(file);
+}
+$("setupFile").onchange = e => e.target.files[0] && loadSetupFile(e.target.files[0], $("setupMsg"));
+$("setupFile2").onchange = e => e.target.files[0] && loadSetupFile(e.target.files[0], $("notice"));
+
+function opts(sel, arr, keep){
+  sel.innerHTML = arr.map(x=>`<option>${esc(x)}</option>`).join("");
+  if (keep && arr.includes(keep)) sel.value = keep;
+}
+function start(){
+  if (!setup) return;
+  $("school").textContent = setup.school;
+  $("who").textContent = "Teacher: " + setup.teacher + "  -  file made " + setup.created;
+  $("welcome").classList.add("hidden");
+  $("work").classList.remove("hidden");
+  $("bar").classList.remove("hidden");
+  opts($("selClass"), Object.keys(setup.classes), store.get("last_class"));
+  opts($("selExam"), setup.exams, store.get("last_exam"));
+  onClass();
+}
+function onClass(){
+  const c = setup.classes[$("selClass").value];
+  opts($("selSub"), c.subjects, store.get("last_sub"));
+  renderAll();
+}
+
+// ---------- tabs ----------
+function showTab(t){
+  tab = t;
+  $("tabMarks").classList.toggle("on", t==="marks");
+  $("tabStu").classList.toggle("on", t==="stu");
+  $("tabRes").classList.toggle("on", t==="res");
+  $("tabHpc").classList.toggle("on", t==="hpc");
+  $("viewMarks").classList.toggle("hidden", t!=="marks");
+  $("viewStu").classList.toggle("hidden", t!=="stu");
+  $("viewRes").classList.toggle("hidden", t!=="res");
+  $("viewHpc").classList.toggle("hidden", t!=="hpc");
+  $("subWrap").classList.toggle("hidden", t!=="marks");
+  $("examWrap").classList.toggle("hidden", t==="stu" || t==="hpc");
+  $("notice").innerHTML = "";
+  renderAll();
+}
+$("tabMarks").onclick = () => showTab("marks");
+$("tabStu").onclick = () => showTab("stu");
+$("tabRes").onclick = () => showTab("res");
+$("tabHpc").onclick = () => showTab("hpc");
+function renderAll(){
+  store.set("last_class",$("selClass").value); store.set("last_exam",$("selExam").value); store.set("last_sub",$("selSub").value);
+  if (tab==="marks") renderMarks(); else if (tab==="stu") renderStudents(); else if (tab==="res") renderResults(); else renderHpc();
+  updateStatus();
+}
+
+// ---------- marks tab ----------
+function block(create){
+  const k = key();
+  if (!work[k] && create){
+    work[k] = {cls:$("selClass").value, exam:$("selExam").value, sub:$("selSub").value, max:null, marks:{}, touched:false};
+  }
+  return work[k];
+}
+function baseMax(c,e,s){ return (((setup.max[c]||{})[e]||{})[s]); }
+function baseMarks(c,e,s){ return (((setup.marks[c]||{})[e]||{})[s]) || {}; }
+function renderMarks(){
+  const c=$("selClass").value, e=$("selExam").value, s=$("selSub").value;
+  const b = work[key()];
+  $("maxIn").value = String(b && b.max!=null ? b.max : (baseMax(c,e,s) ?? 100));
+  const mine = b ? b.marks : {};
+  const base = baseMarks(c,e,s);
+  const studs = setup.classes[c].students;
+  $("list").innerHTML = studs.length ? studs.map(st => {
+    const v = (st.roll in mine) ? mine[st.roll] : (base[st.roll] ?? "");
+    return `<div class="stu"><span class="roll">${st.roll}</span><span class="nm">${esc(effName(c,st))}</span>
+      <input class="mk" data-roll="${st.roll}" value="${esc(v)}" inputmode="decimal" enterkeyhint="next" autocomplete="off"></div>`;
+  }).join("") : "<p>No students in this class yet.</p>";
+  document.querySelectorAll("#list input").forEach(inp => {
+    inp.oninput = () => cellChanged(inp);
+    inp.onkeydown = ev => { if (ev.key==="Enter"){ ev.preventDefault(); const n=inp.closest(".stu").nextElementSibling; if(n) n.querySelector("input").focus(); else inp.blur(); } };
+    inp.onfocus = () => inp.select();
+    paint(inp);
+  });
+}
+function paint(inp){
+  const r = check(inp.value, maxValue());
+  inp.classList.toggle("bad", !r.ok);
+  inp.classList.toggle("done", r.ok && inp.value.trim()!=="");
+}
+function cellChanged(inp){
+  const b = block(true);
+  b.max = isNaN(maxValue()) ? b.max : maxValue();
+  b.marks[inp.dataset.roll] = inp.value.trim();
+  b.touched = true;
+  store.set("work", work);
+  paint(inp); updateStatus();
+}
+$("maxIn").oninput = () => {
+  const b = block(true); if (!isNaN(maxValue())) b.max = maxValue(); b.touched = true;
+  document.querySelectorAll("#list input").forEach(i => { if (i.value.trim()!=="") b.marks[i.dataset.roll]=i.value.trim(); paint(i); });
+  store.set("work", work); updateStatus();
+};
+$("selClass").onchange = onClass;
+$("selExam").onchange = renderAll;
+$("selSub").onchange = renderAll;
+
+// ---------- students tab ----------
+const sk = (c,roll) => c+"|"+roll;
+function effName(c, st){ const e = sedits[sk(c,st.roll)]; return e && e.name!=null ? e.name : st.name; }
+function effPhone(c, st){ const e = sedits[sk(c,st.roll)]; return e && e.phone!=null ? e.phone : (st.phone||""); }
+function renderStudents(){
+  const c = $("selClass").value;
+  const studs = setup.classes[c].students;
+  $("stuList").innerHTML = studs.length ? studs.map(st => `
+    <div class="sed" data-roll="${st.roll}">
+      <div class="top"><span class="roll">${st.roll}</span><input class="n" value="${esc(effName(c,st))}" placeholder="Student name" autocomplete="off"></div>
+      <div class="ph"><input class="p" value="${esc(effPhone(c,st))}" placeholder="Parent mobile (10 digits)" inputmode="tel" autocomplete="off"></div>
+      ${st.isNew?'<button class="alt small" data-del>Remove new student</button>':""}
+    </div>`).join("") : "<p>No students in this class yet.</p>";
+  document.querySelectorAll("#stuList .sed").forEach(row => {
+    const roll = row.dataset.roll, st = studs.find(x => String(x.roll)===roll);
+    const n = row.querySelector(".n"), p = row.querySelector(".p");
+    const upd = () => {
+      sedits[sk(c,roll)] = {name:n.value, phone:p.value};
+      store.set("sedits", sedits);
+      const changed = n.value.trim()!==st.name || digits(p.value)!==digits(st.phone);
+      row.classList.toggle("chg", changed);
+      n.classList.toggle("bad", !nameOk(n.value)); p.classList.toggle("bad", !phoneOk(p.value));
+      updateStatus();
+    };
+    n.oninput = upd; p.oninput = upd; upd();
+    const del = row.querySelector("[data-del]"); if (del) del.onclick = () => removeStudent(c, st.roll);
+  });
+}
+function studentChanges(){
+  const out = []; let bad = 0;
+  for (const [k, v] of Object.entries(sedits)){
+    const i = k.lastIndexOf("|"); const c = k.slice(0,i), roll = Number(k.slice(i+1));
+    const cl = setup.classes[c]; if (!cl) continue;
+    const st = cl.students.find(x => x.roll===roll); if (!st || st.isNew) continue;
+    const name = String(v.name??st.name).trim(), phone = digits(v.phone??st.phone);
+    if (name===st.name && phone===digits(st.phone)) continue;
+    if (!nameOk(name) || !phoneOk(phone)){ bad++; continue; }
+    out.push({class:c, roll, name, phone});
+  }
+  return {out, bad};
+}
+
+// ---------- new students ----------
+const lc = n => String(n).trim().replace(/\s+/g," ").toLowerCase();
+const nextRoll = list => list.reduce((m,x) => Math.max(m, x.roll), 0) + 1;
+// move (or, with to=null, delete) everything typed for some roll numbers of class c
+function moveRolls(c, moves){
+  const shift = obj => { const held = moves.map(([a,b]) => { const v = obj[a]; delete obj[a]; return [b,v]; });
+    held.forEach(([b,v]) => { if (b!==null && v!==undefined) obj[b] = v; }); };
+  Object.values(work).filter(b => b.cls===c).forEach(b => shift(b.marks));
+  const byKey = (store_, make) => { const held = [];
+    for (const k of Object.keys(store_)) for (const [a,b] of moves){ const to = make(k,a,b); if (to!==undefined){ held.push([to, store_[k]]); delete store_[k]; break; } }
+    held.forEach(([k,v]) => { if (k!==null) store_[k] = v; }); };
+  byKey(sedits, (k,a,b) => k===sk(c,a) ? (b===null ? null : sk(c,b)) : undefined);
+  byKey(hedits, (k,a,b) => { const p = k.split("|"); return (p[0]===c && p[2]===String(a)) ? (b===null ? null : [c,p[1],b].join("|")) : undefined; });
+  store.set("work", work); store.set("sedits", sedits); store.set("hedits", hedits);
+}
+// a newer setup file must not lose students added on this phone, or their marks
+function keepAdded(d){
+  if (!setup) return;
+  for (const [c, cl] of Object.entries(setup.classes)){
+    const nc = d.classes[c]; if (!nc) continue;
+    const moves = [];
+    cl.students.filter(x => x.isNew).forEach(st => {
+      const name = effName(c,st);
+      let found = nc.students.find(x => lc(x.name)===lc(name));
+      if (!found){
+        const roll = nc.students.some(x => x.roll===st.roll) ? nextRoll(nc.students.concat(cl.students)) : st.roll;
+        found = {roll, name, phone:effPhone(c,st), isNew:true};
+        nc.students.push(found);
+      }
+      if (found.roll!==st.roll) moves.push([st.roll, found.roll]);
+    });
+    if (moves.length) moveRolls(c, moves);
+  }
+}
+$("addBtn").onclick = () => {
+  const c = $("selClass").value, list = setup.classes[c].students;
+  const name = $("newName").value.trim().replace(/\s+/g," "), phone = digits($("newPhone").value);
+  const say = (t, err) => $("addMsg").innerHTML = `<div class="msg ${err?"err":"ok"}">${esc(t)}</div>`;
+  if (!nameOk(name)) return say("Type the student name.", true);
+  if (!phoneOk($("newPhone").value)) return say("Mobile number must have 10 digits.", true);
+  if (list.some(x => lc(effName(c,x))===lc(name))) return say("This name is already in the class. Add a surname or initial.", true);
+  const roll = nextRoll(list);
+  moveRolls(c, [[roll, null]]);
+  list.push({roll, name, phone, isNew:true}); store.set("setup", setup);
+  $("newName").value = $("newPhone").value = "";
+  renderAll(); say(`${name} added as roll ${roll}. Export the file to send it to the school.`);
+};
+function removeStudent(c, roll){
+  if (!confirm("Remove this new student and their marks from this phone?")) return;
+  setup.classes[c].students = setup.classes[c].students.filter(x => x.roll!==roll);
+  moveRolls(c, [[roll, null]]); store.set("setup", setup); renderAll();
+}
+function newStudents(){
+  const out = []; let bad = 0;
+  for (const [c, cl] of Object.entries(setup.classes)) cl.students.filter(x => x.isNew).forEach(st => {
+    let name = effName(c,st).trim(), phone = effPhone(c,st);
+    if (!nameOk(name)){ bad++; name = st.name; }
+    if (!phoneOk(phone)){ bad++; phone = st.phone; }
+    out.push({class:c, roll:st.roll, name, phone:digits(phone)});
+  });
+  return {out, bad};
+}
+
+// ---------- results tab ----------
+function gradeFor(v, mx){
+  const pct = v/mx*100;
+  for (const [low,g,pt] of (setup.grade_scale||DEFAULT_SCALE)) if (pct>=low) return [g,pt];
+  return ["E2",0];
+}
+function fmt(n){ return String(+Number(n).toFixed(2)); }
+function computeResults(c, e){
+  const cl = setup.classes[c];
+  const subs = cl.all_subjects || cl.subjects;
+  const passPct = setup.pass_percent ?? 33;
+  const rows = cl.students.map(st => {
+    const r = {roll:st.roll, st, name:effName(c,st), phone:effPhone(c,st), vals:[], grades:[], maxes:[], missing:[]};
+    let total=0, totalMax=0, fail=false, pts=[];
+    for (const sub of subs){
+      const b = work[[c,e,sub].join("|")];
+      let mx = (b && b.max!=null) ? b.max : baseMax(c,e,sub);
+      let t = (b && (String(st.roll) in b.marks)) ? b.marks[st.roll] : baseMarks(c,e,sub)[st.roll];
+      const ck = (mx!=null && t!=null) ? check(t, mx) : {ok:false};
+      r.maxes.push(mx ?? 0);
+      if (mx!=null) totalMax += mx;
+      if (!ck.ok || ck.norm===""){ r.vals.push(""); r.grades.push(""); r.missing.push(sub); continue; }
+      if (ck.norm==="AB"){ r.vals.push("AB"); r.grades.push("AB"); pts.push(0); fail=true; continue; }
+      const v = parseFloat(ck.norm); const [g,pt] = gradeFor(v, mx);
+      r.vals.push(ck.norm); r.grades.push(g); pts.push(pt); total += v;
+      if (v < mx*passPct/100) fail = true;
+    }
+    r.subs = subs; r.total=total; r.totalMax=totalMax;
+    r.complete = r.missing.length===0 && subs.length>0;
+    r.percent = totalMax ? total/totalMax*100 : 0;
+    r.cgpa = r.complete ? pts.reduce((a,b)=>a+b,0)/subs.length : null;
+    r.overall = r.complete ? gradeFor(r.percent,100)[0] : "";
+    r.result = !r.complete ? "Incomplete" : (fail ? "Fail" : "Pass");
+    return r;
+  });
+  return rows;
+}
+function messageText(c, e, r){
+  const lines = [setup.school, `${e} Result - ${c}`, "", `Student: ${r.name} (Roll ${r.roll})`, ""];
+  r.subs.forEach((s,i) => lines.push(`${s}: ${r.vals[i] || "-"} / ${fmt(r.maxes[i])}` + ((r.grades[i] && r.grades[i]!=="AB") ? `  Grade ${r.grades[i]}` : "")));
+  lines.push("", `Total: ${fmt(r.total)} / ${fmt(r.totalMax)}`, `Percentage: ${r.percent.toFixed(1)}%`);
+  if (r.cgpa!=null) lines.push(`Overall Grade: ${r.overall}   CGPA: ${r.cgpa.toFixed(1)}`);
+  lines.push(`Result: ${r.result}`);
+  return lines.join("\n");
+}
+function waUrl(phone, text){
+  let d = digits(phone); if (d.length===10) d = "91"+d;
+  return `https://wa.me/${d}?text=${encodeURIComponent(text)}`;
+}
+let resCache = {};
+function renderResults(){
+  const c=$("selClass").value, e=$("selExam").value;
+  $("resTitle").textContent = `${e} - ${c}`;
+  const rows = computeResults(c, e); resCache = {};
+  const cl = setup.classes[c];
+  const hasAll = !cl.all_subjects || cl.all_subjects.every(s => baseMax(c,e,s)!=null);
+  $("resNote").textContent = hasAll
+    ? "Results use the marks on this phone. Tap WhatsApp to open the parent's chat with the result written in; then press Send in WhatsApp."
+    : "This phone has marks for only some subjects, so full results cannot be sent. Ask the school for a setup file with 'other subjects included'.";
+  $("resList").innerHTML = rows.length ? rows.map(r => {
+    resCache[r.roll] = r;
+    const k = [c,e,r.roll].join("|");
+    const line2 = r.complete
+      ? `${fmt(r.total)} / ${fmt(r.totalMax)} &middot; ${r.percent.toFixed(1)}% &middot; ${esc(r.overall)} &middot; <span class="${r.result==="Pass"?"pass":"failc"}">${r.result}</span>`
+      : `Incomplete - missing: ${esc(r.missing.join(", "))}`;
+    let acts = "";
+    if (r.complete){
+      const d = digits(r.phone);
+      acts = (d && phoneOk(r.phone))
+        ? `<a class="btn wa small" data-k="${esc(k)}" data-roll="${r.roll}" target="_blank" rel="noopener" href="${esc(waUrl(r.phone, messageText(c,e,r)))}">WhatsApp</a>`
+        : `<span class="small" style="color:var(--bad)">No valid phone - add it in Students tab</span>`;
+      acts += ` <button class="alt small" data-copy="${r.roll}">Copy</button> <button class="alt small" data-pdf="${r.roll}">PDF</button>`;
+      if (sentFlags[k]) acts += ` <span class="sent">&#10003; opened</span>`;
+    }
+    return `<div class="res"><div class="l1"><span class="roll">${r.roll}</span><b>${esc(r.name)}</b></div><div class="l2">${line2}</div><div class="acts">${acts}</div></div>`;
+  }).join("") : "<p>No students in this class yet.</p>";
+  document.querySelectorAll("#resList a.wa").forEach(a => a.onclick = () => {
+    sentFlags[a.dataset.k] = true; store.set("sent", sentFlags);
+    if (!a.parentElement.querySelector(".sent")) a.parentElement.insertAdjacentHTML("beforeend", ' <span class="sent">&#10003; opened</span>');
+  });
+  document.querySelectorAll("#resList button[data-pdf]").forEach(b => b.onclick = () => {
+    const r = resCache[b.dataset.pdf]; const pdf = new PdfDoc(); drawReportCard(pdf.page(), c, e, r);
+    sharePdf(pdf.build(), `${r.name}_${e}_report_card.pdf`.replace(/[^A-Za-z0-9_.-]+/g,"_"));
+  });
+  document.querySelectorAll("#resList button[data-copy]").forEach(b => b.onclick = () => {
+    const txt = messageText(c, e, resCache[b.dataset.copy]);
+    if (navigator.clipboard) navigator.clipboard.writeText(txt).then(()=>note("Message copied. Paste it in WhatsApp.", false), ()=>prompt("Copy this message:", txt));
+    else prompt("Copy this message:", txt);
+  });
+}
+
+$("classPdf").onclick = () => {
+  const c=$("selClass").value, e=$("selExam").value;
+  const rows = computeResults(c,e).filter(r=>r.complete);
+  if (!rows.length){ note("No student has complete marks yet.", true); return; }
+  const pdf = new PdfDoc(); rows.forEach(r => drawReportCard(pdf.page(), c, e, r));
+  sharePdf(pdf.build(), `${c}_${e}_report_cards.pdf`.replace(/[^A-Za-z0-9_.-]+/g,"_"));
+};
+
+// ---------- PDF writer (A4, Helvetica) - same layout as the school program ----------
+const enc = s => { const a = new Uint8Array(s.length); for (let i=0;i<s.length;i++){ const c=s.charCodeAt(i); a[i] = c<256 ? c : 63; } return a; };
+const cat = (...arrs) => { let n=0; arrs.forEach(a=>n+=a.length); const o=new Uint8Array(n); let k=0; arrs.forEach(a=>{o.set(a,k);k+=a.length;}); return o; };
+const b64bytes = b => { const bin=atob(b), a=new Uint8Array(bin.length); for (let i=0;i<bin.length;i++) a[i]=bin.charCodeAt(i); return a; };
+function jpegInfo(d){
+  if (!d || d[0]!==0xFF || d[1]!==0xD8) return null;
+  let i=2;
+  while (i+9 < d.length){
+    if (d[i]!==0xFF){ i++; continue; }
+    const m = d[i+1];
+    if (m===0xFF){ i++; continue; }
+    if (m===0xD8 || m===0x01 || (m>=0xD0 && m<=0xD7)){ i+=2; continue; }
+    const seg = (d[i+2]<<8)|d[i+3];
+    if (m===0xC0 || m===0xC1 || m===0xC2) return {h:(d[i+5]<<8)|d[i+6], w:(d[i+7]<<8)|d[i+8], c:d[i+9]};
+    i += 2+seg;
+  }
+  return null;
+}
+const pesc = s => String(s).replace(/[\\()]/g, c => "\\"+c);
+class PG {
+  constructor(){ this.ops=[]; this.imgs=[]; }
+  text(x,y,s,size=10,bold=false,align="l",color=[0,0,0]){
+    s = String(s); const w = s.length*size*(bold?0.58:0.52);
+    if (align==="c") x -= w/2; else if (align==="r") x -= w;
+    this.ops.push(`BT ${color[0]} ${color[1]} ${color[2]} rg /${bold?"F2":"F1"} ${size} Tf ${x.toFixed(1)} ${y.toFixed(1)} Td (${pesc(s)}) Tj ET`);
+  }
+  line(x1,y1,x2,y2,w=0.7){ this.ops.push(`0 0 0 RG ${w} w ${x1} ${y1} m ${x2} ${y2} l S`); }
+  rect(x,y,w,h,fill=null,lw=0.6){
+    if (fill) this.ops.push(`${fill[0]} ${fill[1]} ${fill[2]} rg ${x} ${y} ${w} ${h} re f`);
+    this.ops.push(`0 0 0 RG ${lw} w ${x} ${y} ${w} ${h} re S`);
+  }
+  image(bytes,x,y,w,h){
+    const inf = jpegInfo(bytes); if (!inf || (inf.c!==1 && inf.c!==3)) return false;
+    const k = Math.min(w/inf.w, h/inf.h), dw = inf.w*k, dh = inf.h*k, name = "Im"+(this.imgs.length+1);
+    this.imgs.push({name, bytes, w:inf.w, h:inf.h, c:inf.c});
+    this.ops.push(`q ${dw.toFixed(2)} 0 0 ${dh.toFixed(2)} ${(x+(w-dw)/2).toFixed(2)} ${(y+(h-dh)/2).toFixed(2)} cm /${name} Do Q`);
+    return true;
+  }
+}
+class PdfDoc {
+  constructor(){ this.pages=[]; }
+  page(){ const p = new PG(); this.pages.push(p); return p; }
+  build(){
+    const objs = {}, kids = []; let num = 5;
+    objs[3] = enc("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>");
+    objs[4] = enc("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>");
+    for (const pg of this.pages){
+      const content = enc(pg.ops.join("\n")), pn = num, cn = num+1; num += 2;
+      let xo = "";
+      for (const im of pg.imgs){
+        objs[num] = cat(enc(`<< /Type /XObject /Subtype /Image /Width ${im.w} /Height ${im.h} /ColorSpace ${im.c===1?"/DeviceGray":"/DeviceRGB"} /BitsPerComponent 8 /Filter /DCTDecode /Length ${im.bytes.length} >>\nstream\n`), im.bytes, enc("\nendstream"));
+        xo += `/${im.name} ${num} 0 R `; num++;
+      }
+      kids.push(`${pn} 0 R`);
+      objs[pn] = enc(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >>${xo ? ` /XObject << ${xo}>>` : ""} >> /Contents ${cn} 0 R >>`);
+      objs[cn] = cat(enc(`<< /Length ${content.length} >>\nstream\n`), content, enc("\nendstream"));
+    }
+    objs[1] = enc("<< /Type /Catalog /Pages 2 0 R >>");
+    objs[2] = enc(`<< /Type /Pages /Kids [${kids.join(" ")}] /Count ${kids.length} >>`);
+    const chunks = [enc("%PDF-1.4\n")]; let off = chunks[0].length; const offs = {};
+    for (let n=1; n<num; n++){ offs[n]=off; const b = cat(enc(`${n} 0 obj\n`), objs[n], enc("\nendobj\n")); chunks.push(b); off += b.length; }
+    let x = `xref\n0 ${num}\n0000000000 65535 f \n`;
+    for (let n=1; n<num; n++) x += String(offs[n]).padStart(10,"0") + " 00000 n \n";
+    x += `trailer\n<< /Size ${num} /Root 1 0 R >>\nstartxref\n${off}\n%%EOF\n`;
+    chunks.push(enc(x));
+    return new Blob(chunks, {type:"application/pdf"});
+  }
+}
+function wrapText(para, n){
+  const out=[]; let line="";
+  for (let w of para.split(/\s+/).filter(Boolean)){
+    while (w.length>n){ if (line){ out.push(line); line=""; } out.push(w.slice(0,n)); w=w.slice(n); }
+    if (!line) line=w; else if ((line+" "+w).length<=n) line+=" "+w; else { out.push(line); line=w; }
+  }
+  if (line || !out.length) out.push(line);
+  return out;
+}
+function pgWrap(pg,x,y,text,width,size=9,lineH=12,maxLines=99){
+  const n = Math.max(10, Math.floor(width/(size*0.52))); let lines=[];
+  for (const para of String(text).split(/\r?\n/)) lines = lines.concat(wrapText(para, n));
+  for (const ln of lines.slice(0,maxLines)){ pg.text(x,y,ln,size); y -= lineH; }
+  return y;
+}
+function pgBox(pg,x,yTop,w,h,title,text){
+  pg.rect(x,yTop-h,w,h); pg.rect(x,yTop-18,w,18,[0.86,0.91,0.96]); pg.text(x+6,yTop-13,title,9,true);
+  pgWrap(pg,x+6,yTop-32,text||"-",w-12,9,12,Math.floor((h-36)/12)+1);
+}
+const BLUE=[0.12,0.31,0.47], LIGHT=[0.86,0.91,0.96];
+function photoBytes(c,roll){ const b = ((setup.photos||{})[c]||{})[roll]; return b ? b64bytes(b) : null; }
+function drawPhotoBox(pg,jpeg,x,y,w=60,h=80){
+  pg.rect(x,y,w,h, jpeg?null:[0.97,0.97,0.97], 0.8);
+  if (jpeg){ pg.image(jpeg,x+1,y+1,w-2,h-2); pg.rect(x,y,w,h,null,0.8); }
+  else pg.text(x+w/2,y+h/2-3,"Photo",8,false,"c",[0.5,0.5,0.5]);
+}
+function drawSig(pg,label,cx,lineY,labelY,kind,c){
+  const sg = setup.signatures || {};
+  const pic = kind==="principal" ? sg.principal : (kind==="teacher" ? (sg.teacher||{})[c] : null);
+  const nm = ((kind==="principal" ? sg.principal_name : (kind==="teacher" ? (sg.teacher_name||{})[c] : "")) || "").trim();
+  if (pic) pg.image(b64bytes(pic), cx-55, lineY+2, 110, 36);
+  pg.line(cx-55,lineY,cx+55,lineY,0.8); pg.text(cx,labelY,label,10,false,"c");
+  if (nm) pg.text(cx,labelY-11,nm.slice(0,34),8,false,"c",[0.25,0.25,0.25]);
+}
+function frame(pg){
+  pg.rect(25,25,545,792,null,2); pg.rect(30,30,535,782,null,0.5);
+  pg.text(297,785,setup.school,16,true,"c",BLUE); pg.line(50,772,545,772,1.5);
+}
+function drawReportCard(pg,c,exam,r){
+  frame(pg);
+  pg.text(297,750,"REPORT CARD",14,true,"c"); pg.text(297,732,exam,11,false,"c");
+  drawPhotoBox(pg, photoBytes(c,r.roll), 485, 688);
+  pg.text(55,700,`Name: ${r.name}`,11,true); pg.text(55,682,`Class: ${c}`,11); pg.text(300,682,`Roll No.: ${r.roll}`,11);
+  const x=[50,270,360,440,545], heads=["Subject","Marks Obtained","Maximum","Grade"], rowH=24; let y=655;
+  pg.rect(x[0],y,x[4]-x[0],rowH,LIGHT);
+  heads.forEach((h,i)=>pg.text((x[i]+x[i+1])/2,y+8,h,10,true,"c"));
+  r.subs.forEach((sub,i)=>{
+    y -= rowH; pg.rect(x[0],y,x[4]-x[0],rowH); pg.text(x[0]+8,y+8,sub,10);
+    pg.text((x[1]+x[2])/2,y+8,r.vals[i]||"-",10,false,"c"); pg.text((x[2]+x[3])/2,y+8,fmt(r.maxes[i]),10,false,"c");
+    pg.text((x[3]+x[4])/2,y+8,r.grades[i]||"-",10,true,"c");
+  });
+  y -= rowH; pg.rect(x[0],y,x[4]-x[0],rowH,[0.95,0.95,0.95]); pg.text(x[0]+8,y+8,"TOTAL",10,true);
+  pg.text((x[1]+x[2])/2,y+8,fmt(r.total),10,true,"c"); pg.text((x[2]+x[3])/2,y+8,fmt(r.totalMax),10,true,"c"); pg.text((x[3]+x[4])/2,y+8,r.overall||"-",10,true,"c");
+  [x[1],x[2],x[3]].forEach(xi=>pg.line(xi,y,xi,655+rowH,0.6));
+  y -= 38;
+  pg.text(55,y,`Percentage: ${r.percent.toFixed(1)}%`,11,true); pg.text(240,y,`CGPA: ${r.cgpa==null?"-":r.cgpa.toFixed(1)}`,11,true);
+  pg.text(380,y,`Result: ${r.result}`,11,true,"l", r.result==="Fail"?[0.7,0,0.1]:[0.1,0.5,0.2]);
+  y -= 40; pg.text(55,y,"Grading scale (CBSE 9-point, % of marks):",8,true);
+  const sc = setup.grade_scale||DEFAULT_SCALE;
+  pg.text(55,y-12,sc.map((g,i)=>`${g[1]}: ${g[0]}-${i===0?100:sc[i-1][0]-1}`).join("   "),8);
+  drawSig(pg,"Class Teacher",120,95,82,"teacher",c); drawSig(pg,"Principal",475,95,82,"principal",c);
+}
+function drawHpc(pg,c,term,st){
+  const m=setup.hpc_meta, d=hpcData(c,term,st.roll), stage=m.stage[c], doms=m.domains[c]||[], name=effName(c,st);
+  frame(pg);
+  pg.text(297,752,"HOLISTIC PROGRESS CARD",14,true,"c"); pg.text(297,735,`${stage} Stage  |  ${c}  |  ${term}`,10,false,"c");
+  drawPhotoBox(pg, photoBytes(c,st.roll), 485, 688);
+  pg.text(55,708,`Name: ${name}`,11,true); pg.text(55,690,`Class: ${c}`,10); pg.text(230,690,`Roll No.: ${st.roll}`,10);
+  pg.text(330,690,`Attendance: ${d.att_present && d.att_total ? d.att_present+" / "+d.att_total+" days" : "-"}`,10);
+  let y=668;
+  if (stage==="Foundational"){
+    pg.rect(50,y-42,495,42); pg.text(56,y-14,"All About Me",9,true);
+    pgWrap(pg,56,y-29,`Height: ${d.height||"-"} cm     Weight: ${d.weight||"-"} kg     Favourites: ${d.fav||"-"}`,483,9,11,1);
+    y -= 62;
+  }
+  pg.text(55,y,"Learning progress by domain (teacher's assessment)",10,true); y -= 8;
+  const cols=[50,260,350,440,545], rowH=26; y -= rowH;
+  pg.rect(cols[0],y,cols[4]-cols[0],rowH,LIGHT); pg.text(cols[0]+8,y+9,"Domain",9,true);
+  m.levels.forEach((l,i)=>pg.text((cols[i+1]+cols[i+2])/2,y+9,l,9,true,"c"));
+  doms.forEach(dm=>{
+    y -= rowH; pg.rect(cols[0],y,cols[4]-cols[0],rowH); pg.text(cols[0]+8,y+9,dm,9);
+    const i = m.levels.indexOf(d["dom:"+dm]);
+    if (i>=0){ const cx=(cols[i+1]+cols[i+2])/2; pg.rect(cx-7,y+6,14,14,BLUE); }
+  });
+  const top = y + rowH*(doms.length+1);
+  [cols[1],cols[2],cols[3]].forEach(xi=>pg.line(xi,y,xi,top,0.6));
+  y -= 16; pg.text(55,y,"Filled box shows the level reached: "+m.levels.join(" / "),8); y -= 22;
+  pgBox(pg,50,y,495,150,"Teacher's profile of the learner",d.teacher||"");
+  drawSig(pg,"Class Teacher",120,62,49,"teacher",c); drawSig(pg,"Principal",475,62,49,"principal",c);
+}
+async function sharePdf(blob, fname){
+  const f = new File([blob], fname, {type:"application/pdf"});
+  if (navigator.canShare && navigator.canShare({files:[f]})){
+    try{ await navigator.share({files:[f], title:fname}); return; }catch(e){ if (e && e.name==="AbortError") return; }
+  }
+  const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=fname; document.body.appendChild(a); a.click();
+  setTimeout(()=>{URL.revokeObjectURL(a.href); a.remove();}, 3000);
+  note("PDF saved in your Downloads.", false);
+}
+
+
+// ---------- HPC tab ----------
+function hpcBase(c,term,roll){ return (((setup.hpc||{})[c]||{})[term]||{})[roll] || {}; }
+function hpcData(c,term,roll){
+  const d = {...hpcBase(c,term,roll), ...(hedits[[c,term,roll].join("|")]||{})};
+  Object.keys(d).forEach(k => { if (String(d[k]).trim()==="") delete d[k]; });
+  return d;
+}
+function setH(c,term,roll,f,v){
+  const k=[c,term,roll].join("|"); (hedits[k] = hedits[k]||{})[f]=v; store.set("hedits",hedits); updateStatus();
+}
+function hpcFieldsOk(m, fields, merged){
+  for (const [f,v0] of Object.entries(fields)){
+    const v = String(v0).trim();
+    if ((f==="att_present"||f==="att_total") && v && !(/^\d+$/.test(v) && +v<=400)) return false;
+    if ((f==="height"||f==="weight") && v && !/^\d{1,3}(\.\d{1,2})?$/.test(v)) return false;
+    if (f==="fav" && v.length>80) return false;
+    if (f==="teacher" && v.length>m.limit) return false;
+  }
+  const p=String(merged.att_present||"").trim(), t=String(merged.att_total||"").trim();
+  if (p && t && +p > +t) return false;
+  return true;
+}
+function hpcChanges(){
+  const out=[]; let bad=0;
+  if (!setup || !setup.hpc_meta) return {out,bad};
+  for (const [k,v] of Object.entries(hedits)){
+    const [c,term,roll] = k.split("|"); if (!setup.classes[c]) continue;
+    const base = hpcBase(c,term,roll), fields = {};
+    for (const [f,val] of Object.entries(v)){ if (String(val).trim() !== String(base[f]||"").trim()) fields[f]=String(val).trim(); }
+    if (!Object.keys(fields).length) continue;
+    if (!hpcFieldsOk(setup.hpc_meta, fields, {...base, ...v})){ bad++; continue; }
+    out.push({class:c, roll:Number(roll), term, fields});
+  }
+  return {out,bad};
+}
+function hpcEditor(c,term,st){
+  const m=setup.hpc_meta, d=hpcData(c,term,st.roll), doms=m.domains[c]||[], found=(m.stage[c]==="Foundational");
+  let h = `<div class="hed" data-roll="${st.roll}">`;
+  h += `<div class="row"><div><label>Days present</label><input data-f="att_present" inputmode="numeric" value="${esc(d.att_present||"")}"></div>
+        <div><label>Total working days</label><input data-f="att_total" inputmode="numeric" value="${esc(d.att_total||"")}"></div></div>`;
+  if (found) h += `<div class="row"><div><label>Height (cm)</label><input data-f="height" inputmode="decimal" value="${esc(d.height||"")}"></div>
+        <div><label>Weight (kg)</label><input data-f="weight" inputmode="decimal" value="${esc(d.weight||"")}"></div></div>
+        <label>Favourites</label><input data-f="fav" maxlength="80" value="${esc(d.fav||"")}">`;
+  h += `<label style="margin-top:14px">Learning progress (teacher's assessment)</label>`;
+  doms.forEach(dm => {
+    h += `<div style="margin-top:8px;font-size:14px">${esc(dm)}</div><div class="lv" data-dom="${esc(dm)}">` +
+      m.levels.map(l => `<button data-lv="${esc(l)}" class="${d["dom:"+dm]===l?"on":""}">${esc(l)}</button>`).join("") + `</div>`;
+  });
+  h += `<label>Teacher's profile of the learner</label><textarea data-f="teacher" maxlength="${m.limit}">${esc(d.teacher||"")}</textarea>
+        <div class="cnt"><span class="cn">${(d.teacher||"").length}</span>/${m.limit}</div>
+        <button class="small" data-hpdf="${st.roll}" style="margin-top:8px">HPC PDF</button></div>`;
+  return h;
+}
+function renderHpc(){
+  const c=$("selClass").value;
+  if (!setup.hpc_meta){
+    $("hpcNote").textContent = "HPC is not in your setup file. Ask the school for the class-teacher setup file (with the class-teacher box ticked).";
+    $("hpcList").innerHTML = ""; $("selTerm").innerHTML = ""; return;
+  }
+  $("hpcNote").textContent = "Tap a student to fill the HPC. It is kept on this phone as you type; export the file to send it to the school.";
+  if (!$("selTerm").options.length) opts($("selTerm"), setup.hpc_meta.terms, store.get("last_term"));
+  const term = $("selTerm").value; store.set("last_term", term);
+  const studs = setup.classes[c].students, doms = setup.hpc_meta.domains[c]||[];
+  $("hpcList").innerHTML = studs.length ? studs.map(st => {
+    const d = hpcData(c,term,st.roll), done = doms.filter(x => d["dom:"+x]).length, open = hpcOpen===[c,term,st.roll].join("|");
+    return `<div class="hrow"><div class="hd"><span class="roll">${st.roll}</span><b>${esc(effName(c,st))}</b>
+      <span style="color:var(--mute);font-size:13px">${done}/${doms.length}</span>
+      <button class="alt small" data-open="${st.roll}">${open?"Close":"Open"}</button></div>${open?hpcEditor(c,term,st):""}</div>`;
+  }).join("") : "<p>No students in this class yet.</p>";
+  document.querySelectorAll("#hpcList button[data-open]").forEach(b => b.onclick = () => {
+    const k=[c,term,b.dataset.open].join("|"); hpcOpen = (hpcOpen===k) ? null : k; renderHpc();
+  });
+  const ed = document.querySelector("#hpcList .hed");
+  if (ed){
+    const roll = ed.dataset.roll, st = studs.find(x => String(x.roll)===roll);
+    ed.querySelectorAll("[data-f]").forEach(inp => inp.oninput = () => {
+      setH(c,term,roll,inp.dataset.f,inp.value);
+      if (inp.dataset.f==="teacher") ed.querySelector(".cn").textContent = inp.value.length;
+      const bad = !hpcFieldsOk(setup.hpc_meta, {[inp.dataset.f]: inp.value}, hpcData(c,term,roll));
+      inp.classList.toggle("bad", bad);
+    });
+    ed.querySelectorAll(".lv").forEach(box => box.querySelectorAll("button").forEach(b => b.onclick = () => {
+      const dm = box.dataset.dom, cur = hpcData(c,term,roll)["dom:"+dm], nv = (cur===b.dataset.lv) ? "" : b.dataset.lv;
+      setH(c,term,roll,"dom:"+dm,nv);
+      box.querySelectorAll("button").forEach(x => x.classList.toggle("on", x.dataset.lv===nv));
+      const done = doms.filter(x => hpcData(c,term,roll)["dom:"+x]).length;
+      ed.parentElement.querySelector(".hd span:nth-of-type(2)").textContent = `${done}/${doms.length}`;
+    }));
+    ed.querySelector("[data-hpdf]").onclick = () => {
+      const pdf = new PdfDoc(); drawHpc(pdf.page(), c, term, st);
+      sharePdf(pdf.build(), `${effName(c,st)}_${term}_HPC.pdf`.replace(/[^A-Za-z0-9_.-]+/g,"_"));
+    };
+  }
+}
+$("selTerm").onchange = () => { hpcOpen = null; renderAll(); };
+
+
+// ---------- status + export ----------
+function updateStatus(){
+  if (tab==="marks"){
+    const inputs=[...document.querySelectorAll("#list input")];
+    const filled=inputs.filter(i=>i.value.trim()!=="").length, bad=inputs.filter(i=>i.classList.contains("bad")).length;
+    const mx = isNaN(maxValue()) ? " - maximum marks invalid" : "";
+    $("status").innerHTML = `${filled}/${inputs.length} entered` + (bad?` - <span style="color:var(--bad)">${bad} wrong</span>`:"") + mx + `<br>${exportCounts()}`;
+  } else {
+    $("status").innerHTML = exportCounts();
+  }
+}
+function exportCounts(){
+  const p = Object.values(work).filter(b=>b.touched).length, s = studentChanges().out.length, h = hpcChanges().out.length, a = newStudents().out.length;
+  return `${p} paper(s), ${a} new student(s), ${s} student change(s), ${h} HPC ready to export`;
+}
+function buildExport(){
+  const entries=[]; let bad=0;
+  for (const b of Object.values(work)){
+    if (!b.touched) continue;
+    const mx = b.max!=null ? b.max : 100;
+    const marks={};
+    for (const [roll,t] of Object.entries(b.marks)){
+      const r = check(t, mx);
+      if (!r.ok){ bad++; continue; }
+      if (r.norm!=="") marks[roll]=r.norm;
+    }
+    if (Object.keys(marks).length) entries.push({class:b.cls, exam:b.exam, subject:b.sub, max:mx, marks});
+  }
+  const sc = studentChanges(); bad += sc.bad;
+  const hp = hpcChanges(); bad += hp.bad;
+  const ns = newStudents(); bad += ns.bad;
+  return {entries, added:ns.out, students:sc.out, hpc:hp.out, bad, file:{type:"marks_entry", version:3, school:setup.school, teacher:setup.teacher,
+     created:stamp(), entries, new_students:ns.out, students:sc.out, hpc:hp.out}};
+}
+function stamp(){ const d=new Date(), z=n=>String(n).padStart(2,"0"); return `${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())} ${z(d.getHours())}:${z(d.getMinutes())}`; }
+function fileName(){ return `marks_${(setup.teacher||"teacher").replace(/[^A-Za-z0-9_-]+/g,"_")}_${stamp().slice(0,10)}.json`; }
+function exportNow(share){
+  if (!setup) return;
+  if (tab==="marks" && isNaN(maxValue())){ note("Maximum marks is not a valid number.", true); return; }
+  const {entries, added, students, hpc, bad, file} = buildExport();
+  if (!entries.length && !students.length && !hpc.length && !added.length){ note("Nothing to export yet - enter some marks, HPC or change a student first.", true); return; }
+  const blob = new Blob([JSON.stringify(file)], {type:"application/json"});
+  const f = new File([blob], fileName(), {type:"application/json"});
+  const warn = bad ? ` ${bad} wrong cell(s) were left out - fix the red boxes and export again.` : "";
+  if (share && navigator.canShare && navigator.canShare({files:[f]})){
+    navigator.share({files:[f], title:"Marks file"}).then(()=>note("Shared."+warn, !!bad)).catch(()=>{});
+    return;
+  }
+  const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=f.name; document.body.appendChild(a); a.click();
+  setTimeout(()=>{URL.revokeObjectURL(a.href); a.remove();}, 2000);
+  note(`File saved (${entries.length} paper(s), ${added.length} new student(s), ${students.length} student change(s), ${hpc.length} HPC). Send it to the school.`+warn, !!bad);
+}
+function note(t, err){ $("notice").innerHTML = `<div class="msg ${err?"err":"ok"}">${esc(t)}</div>`; }
+$("exportBtn").onclick = () => exportNow(false);
+$("shareBtn").onclick = () => exportNow(true);
+$("resetBtn").onclick = () => { if (confirm("Erase the setup and ALL marks and changes typed on this phone? Export first if needed.")){ ["setup","work","sedits","hedits","sent","last_class","last_exam","last_sub"].forEach(store.del); location.reload(); } };
+
+if (!(navigator.canShare)) $("shareBtn").classList.add("hidden");
+if (setup) start();
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="live.js"></script>
+</body>
+</html>
